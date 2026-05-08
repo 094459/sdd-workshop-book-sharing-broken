@@ -1,0 +1,58 @@
+[project]
+name = "book-sharing-app"
+version = "1.0.0"
+description = "A Flask-based web application for sharing books within a community"
+readme = "DOCUMENTATION.md"
+requires-python = ">=3.8"
+dependencies = [
+    "alembic==1.13.1",
+    "blinker==1.7.0",
+    "click==8.1.7",
+    "dnspython==2.6.1",
+    "email-validator==2.1.1",
+    "Flask==3.0.2",
+    "Flask-Login==0.6.3",
+    "Flask-Migrate==4.0.5",
+    "Flask-SQLAlchemy==3.1.1",
+    "Flask-WTF==1.2.1",
+    "gunicorn==23.0.0",
+    "idna==3.7",
+    "itsdangerous==2.1.2",
+    "Jinja2==3.1.5",
+    "Mako==1.3.2",
+    "MarkupSafe==2.1.5",
+    "python-dotenv==1.0.1",
+    "SQLAlchemy==2.0.28",
+    "typing_extensions==4.10.0",
+    "Werkzeug==3.0.6",
+    "WTForms==3.1.2",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==8.0.0",
+    "pytest-flask==1.3.0",
+    "hypothesis==6.98.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers"
+]
+markers = [
+    "property: Property-based tests using hypothesis",
+    "unit: Unit tests for specific functionality", 
+    "integration: Integration tests for multiple components",
+    "slow: Tests that take longer to run"
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+    "ignore::sqlalchemy.exc.LegacyAPIWarning"
+]
