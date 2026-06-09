@@ -308,7 +308,8 @@ def return_book(book_id):
     
     # Update the book status
     book.is_available = True
-    
+    book.current_borrower_id = None
+
     # Update the borrowing history
     history = BorrowingHistory.query.filter_by(
         book_id=book_id,
